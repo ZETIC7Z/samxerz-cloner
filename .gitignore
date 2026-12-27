@@ -1,0 +1,87 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Output & Build
+output/
+dist/
+build/
+out/
+*.zip
+*.tar.gz
+*.tgz
+.temp*
+*.tmp
+*.temp
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE & Editor Folders
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Testing & Playwright Artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# AI Tooling & Local Configs
+.gemini/
+.agent/
+.system_generated/
+.commandcode/
+
+# ZCode local config
+.zcode/
+
+# Local audit, pivot, and scratch notes (not project documentation)
+PIVOT_LOG.md
+IMPROVEMENT_PLAN.md
+Bug_2.md
+new_rewriteHtml.txt
+
+# Reference clones, benchmark outputs, and client-specific helper scripts
+engines/ze-uncage-raw/
+uncage.wiki/
+benchmark-*.json
+patch-*.cjs
+replace-logo.cjs
+scripts/build-cove-site.mjs
+scripts/download-extra-cove.mjs
+scripts/prepare-cove-assets.mjs
+scripts/qa-local.mjs
+scripts/slice-mint-logo.mjs
+scripts/slice-wood-logo.mjs

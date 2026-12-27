@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZE-Uncage Hub — 3-in-1 Website Cloner Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090d;
+      --panel: #0e131b;
+      --panel-2: #131a26;
+      --border: #202b3d;
+      --text: #f3f6fc;
+      --muted: #8b9bb4;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --accent-3: #34d399;
+      --danger: #f87171;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #101b2e 0%, var(--bg) 48%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 28px;
+      background: rgba(7, 9, 13, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 16px;
+    }
+    .brand-badge {
+      padding: 3px 8px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--panel);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+    .nav-tab:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .nav-tab.active {
+      color: #fff;
+      background: var(--panel-2);
+      border-color: var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-ze { background: var(--accent); }
+    .dot-jc { background: var(--accent-2); }
+    .dot-og { background: var(--accent-3); }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+    .benchmark-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      background: linear-gradient(90deg, rgba(56,189,248,0.08), rgba(167,139,250,0.08), rgba(52,211,153,0.08));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+    .benchmark-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .benchmark-sub { font-size: 12px; color: var(--muted); }
+    .benchmark-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .port-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .port-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    .hero-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 22px;
+    }
+    .hero-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .engine-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .tag-ze { background: rgba(56,189,248,0.14); color: var(--accent); border: 1px solid rgba(56,189,248,0.3); }
+    .tag-jc { background: rgba(167,139,250,0.14); color: var(--accent-2); border: 1px solid rgba(167,139,250,0.3); }
+    .tag-og { background: rgba(52,211,153,0.14); color: var(--accent-3); border: 1px solid rgba(52,211,153,0.3); }
+
+    h1 { font-size: 24px; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .desc { font-size: 14px; color: var(--muted); max-width: 720px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 760px) {
+      .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="url"], input[type="number"], select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #090d14;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 20px;
+      padding: 12px 14px;
+      background: #090d14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .toggle input { accent-color: var(--accent); width: 15px; height: 15px; }
+
+    .btn-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      padding: 11px 22px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-ze { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #04101a; }
+    .btn-jc { background: linear-gradient(135deg, #7c3aed, #a78bfa); color: #fff; }
+    .btn-og { background: linear-gradient(135deg, #059669, #34d399); color: #03150e; }
+    .btn-ghost {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pipeline-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .pipe-pill {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #090d14;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0 22px;
+    }
+    .rec-banner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .cap-card {
+      background: #090d14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .cap-card h3 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .cap-card p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .cap-card strong { color: var(--text); }
+    .fw-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .fw-badge {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(56,189,248,0.1);
+      color: #bae6fd;
+      border: 1px solid rgba(56,189,248,0.25);
+    }
+    .fw-badge-jc { background: rgba(167,139,250,0.12); color: #ddd6fe; border-color: rgba(167,139,250,0.3); }
+    .fw-badge-og { background: rgba(52,211,153,0.12); color: #a7f3d0; border-color: rgba(52,211,153,0.3); }
+    @media (max-width: 820px) {
+      .cap-grid, .rec-banner { grid-template-columns: 1fr; }
+    }
+
+    .terminal-card {
+      background: #06080c;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+    .terminal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--muted);
+    }
+    .terminal-body {
+      padding: 14px 16px;
+      height: 240px;
+      overflow-y: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+    .log-phase { color: var(--accent); font-weight: 600; }
+    .log-page { color: #e2e8f0; }
+    .log-warn { color: var(--warn); }
+    .log-error { color: var(--danger); }
+    .log-done { color: var(--accent-3); font-weight: 600; }
+
+    .jobs-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-top: 22px;
+    }
+    .jobs-card h2 { font-size: 16px; margin-bottom: 12px; }
+    .job-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #090d14;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .job-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .status-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .st-done { background: rgba(52,211,153,0.16); color: var(--accent-3); }
+    .st-running { background: rgba(56,189,248,0.16); color: var(--accent); }
+    .st-error { background: rgba(248,113,113,0.16); color: var(--danger); }
+    .st-queued { background: rgba(251,191,36,0.16); color: var(--warn); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>ZE-Uncage Hub</span>
+      <span class="brand-badge">3-IN-1 CLONER OS</span>
+    </div>
+    <nav class="nav-tabs" aria-label="Cloner Engine Navigation">
+      <a class="nav-tab active" data-page="ze-uncage" href="/">
+        <span class="dot dot-ze"></span> 1. ZE-Uncage Tool
+      </a>
+      <a class="nav-tab" data-page="jcodesmore" href="/jcodesmore">
+        <span class="dot dot-jc"></span> 2. JCodesMore Cloner
+      </a>
+      <a class="nav-tab" data-page="ogabriel" href="/ogabriel">
+        <span class="dot dot-og"></span> 3. Ogabriel Cloner
+      </a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="benchmark-bar" id="benchmarkBar">
+      <div>
+        <div class="benchmark-title">Live Side-by-Side Benchmark: resturanto.webflow.io</div>
+        <div class="benchmark-sub">Inspect the live original alongside all 3 real cloned builds running simultaneously</div>
+      </div>
+      <div class="benchmark-links" id="benchmarkLinks">
+        <a class="port-pill" href="https://resturanto.webflow.io/" target="_blank" rel="noreferrer">Original (Live)</a>
+        <a class="port-pill" href="http://localhost:4001" target="_blank" rel="noreferrer">:4001 ZE-Uncage</a>
+        <a class="port-pill" href="http://localhost:4002" target="_blank" rel="noreferrer">:4002 JCodesMore</a>
+        <a class="port-pill" href="http://localhost:4003" target="_blank" rel="noreferrer">:4003 Ogabriel</a>
+      </div>
+    </section>
+
+    <section class="rec-banner" aria-label="Engine Recommendation Matrix">
+      <div class="cap-card">
+        <h3>Recommended · Fastest Exact Parity</h3>
+        <p><strong>ZE-Uncage</strong> — Best all-around for Webflow, Framer &amp; static sites. Zero hydration overhead, 10/10 animation parity, and supports Static HTML or React + Vite exports.</p>
+      </div>
+      <div class="cap-card">
+        <h3 style="color:var(--accent-2)">Best for Visual Research + Next.js</h3>
+        <p><strong>JCodesMore</strong> — Captures desktop/mobile screenshots + design tokens into <code>docs/research/</code> and outputs a clean Next.js 16 + React 19 + Tailwind v4 App Router project.</p>
+      </div>
+      <div class="cap-card">
+        <h3 style="color:var(--accent-3)">Best for Componentized React Scale</h3>
+        <p><strong>Ogabriel</strong> — Runs 8 deterministic Node scripts that auto-slice routes and split pages into deduplicated React section components inside Next.js 16.</p>
+      </div>
+    </section>
+
+    <!-- PAGE 1: ZE-UNCAGE TOOL -->
+    <section class="page-view active" id="page-ze-uncage">
+      <div class="hero-card">
+        <div class="hero-head">
+          <div>
+            <span class="engine-tag tag-ze">Engine 1 · ZETIC7Z/ZE-Uncage (Upgraded React + SPA + Auto-Cleaner)</span>
+            <h1>ZE-Uncage Full-Stack Website Cloner</h1>
+            <p class="desc">Stealth Playwright crawler with full hydrated DOM capture, Webflow/Framer/React SPA support, Static HTML or React+TypeScript Vite export, and automatic watermark &amp; template badge stripping.</p>
+          </div>
+        </div>
+        <div class="cap-grid">
+          <div class="cap-card">
+            <h3>What ZE-Uncage Can Do</h3>
+            <p>Crawls multi-page sites via stealth Chromium, triggers lazy images &amp; scroll animations, localizes all fonts/images/JS/CSS, neutralizes Webflow/Framer badges, and serves instant previews.</p>
+          </div>
+          <div class="cap-card">
+            <h3>Output Frameworks</h3>
+            <p>Choose your exact target stack before cloning:</p>
+            <div class="fw-badges">
+              <span class="fw-badge">Static HTML + CSS + JS</span>
+              <span class="fw-badge">React 18 + TS + Vite</span>
+              <span class="fw-badge">React 18 + JS + Vite</span>
+            </div>
+          </div>
+          <div class="cap-card">
+            <h3>Best Use Cases</h3>
+            <p><strong>Client rebrands</strong> (Webflow, Framer, agency templates), zero-framework static deploys, and rapid 1:1 visual &amp; motion preservation.</p>
+          </div>
+        </div>
+        <form id="form-ze-uncage">
+          <div class="form-grid">
+            <div>
+              <label for="ze-url">Target Website URL</label>
+              <input id="ze-url" type="url" required placeholder="https://resturanto.webflow.io/" value="https://resturanto.webflow.io/" />
+            </div>
+            <div>
+              <label for="ze-name">Output Slug / Folder Name</label>
+              <input id="ze-name" type="text" placeholder="resturanto-ze" />
+            </div>
+          </div>
+          <div class="form-grid-3">
+            <div>
+              <label for="ze-format">Export Format (React &amp; Dynamic SPA Ready)</label>
+              <select id="ze-format">
+                <option value="html">Static HTML + Full Runtime Scripts (Highest Fidelity)</option>
+                <option value="react-ts">React 18 + TypeScript + Vite Project</option>
+                <option value="react-js">React 18 + JavaScript + Vite Project</option>
+              </select>
+            </div>
+            <div>
+              <label for="ze-maxpages">Max Pages to Crawl</label>
+              <input id="ze-maxpages" type="number" min="1" max="50" value="8" />
+            </div>
+            <div>
+              <label for="ze-dir">Custom Output Path (optional)</label>
+              <input id="ze-dir" type="text" placeholder="Defaults to ./output/<slug>" />
+            </div>
+          </div>
+          <div class="toggles">
+            <label class="toggle"><input id="ze-clean" type="checkbox" checked /> Auto-Strip Watermarks &amp; Template Badges (Framer/Webflow/Buy Now)</label>
+            <label class="toggle"><input id="ze-robots" type="checkbox" /> Ignore robots.txt</label>
+            <label class="toggle"><input id="ze-purge" type="checkbox" /> Purge unused CSS</label>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-ze" id="btn-ze">Clone with ZE-Uncage</button>
+            <span id="actions-ze" class="btn-row"></span>
+          </div>
+        </form>
+        <div class="terminal-card">
+          <div class="terminal-head"><span>ZE-UNCAGE LIVE ENGINE LOG</span><span id="status-ze">IDLE</span></div>
+          <div class="terminal-body" id="log-ze">Ready. Paste any static, Webflow, Framer, or React/Next.js URL and click Clone.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: JCODESMORE CLONER -->
+    <section class="page-view" id="page-jcodesmore">
+      <div class="hero-card">
+        <div class="hero-head">
+          <div>
+            <span class="engine-tag tag-jc">Engine 2 · JCodesMore/ai-website-cloner-template</span>
+            <h1>JCodesMore Next.js 16 + Tailwind v4 Cloner</h1>
+            <p class="desc">Executes the authentic JCodesMore workflow: stamps Next.js 16 + React 19 + Tailwind v4, captures desktop &amp; mobile screenshots + design tokens in <code>docs/research/&lt;site&gt;/</code>, localizes all assets in <code>public/sites/&lt;site&gt;/</code>, builds modular components in <code>src/components/sites/&lt;site&gt;/</code>, strips badges, and compiles a production build.</p>
+          </div>
+        </div>
+        <div class="cap-grid">
+          <div class="cap-card">
+            <h3 style="color:var(--accent-2)">What JCodesMore Can Do</h3>
+            <p>Visual-first cloning with automated desktop (1440px) &amp; mobile (390px) screenshots, extracted font/color tokens, localized assets, and a ready-to-deploy Next.js 16 production build.</p>
+          </div>
+          <div class="cap-card">
+            <h3 style="color:var(--accent-2)">Target Framework Stack</h3>
+            <p>Pre-configured modern React ecosystem:</p>
+            <div class="fw-badges">
+              <span class="fw-badge fw-badge-jc">Next.js 16 App Router</span>
+              <span class="fw-badge fw-badge-jc">React 19</span>
+              <span class="fw-badge fw-badge-jc">Tailwind CSS v4</span>
+              <span class="fw-badge fw-badge-jc">shadcn/ui</span>
+            </div>
+          </div>
+          <div class="cap-card">
+            <h3 style="color:var(--accent-2)">Best Use Cases</h3>
+            <p><strong>AI-assisted Next.js rebuilds</strong> where you want structured design tokens, visual reference screenshots, and clean multi-site routing under <code>src/components/sites/</code>.</p>
+          </div>
+        </div>
+        <form id="form-jcodesmore">
+          <div class="form-grid">
+            <div>
+              <label for="jc-url">Target Website URL</label>
+              <input id="jc-url" type="url" required placeholder="https://resturanto.webflow.io/" value="https://resturanto.webflow.io/" />
+            </div>
+            <div>
+              <label for="jc-name">Site Slug</label>
+              <input id="jc-name" type="text" placeholder="resturanto" />
+            </div>
+          </div>
+          <div class="form-grid-3">
+            <div>
+              <label for="jc-maxpages">Max Routes</label>
+              <input id="jc-maxpages" type="number" min="1" max="25" value="8" />
+            </div>
+            <div>
+              <label for="jc-dir">Custom Output Path (optional)</label>
+              <input id="jc-dir" type="text" placeholder="Defaults to ./output/jcodesmore-<slug>" />
+            </div>
+            <div>
+              <label>Target Stack</label>
+              <input type="text" value="Next.js 16.4 + React 19 + Tailwind v4" disabled />
+            </div>
+          </div>
+          <div class="toggles">
+            <label class="toggle"><input id="jc-clean" type="checkbox" checked /> Auto-Strip Watermarks &amp; Template Badges</label>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-jc" id="btn-jc">Clone with JCodesMore</button>
+            <span id="actions-jc" class="btn-row"></span>
+          </div>
+        </form>
+        <div class="pipeline-pills">
+          <span class="pipe-pill">1. Template Stamp</span>
+          <span class="pipe-pill">2. Playwright Desktop/Mobile Observation</span>
+          <span class="pipe-pill">3. Design Tokens &amp; Asset Localization</span>
+          <span class="pipe-pill">4. React 19 App Router Components</span>
+          <span class="pipe-pill">5. Watermark Cleaner</span>
+          <span class="pipe-pill">6. next build</span>
+        </div>
+        <div class="terminal-card">
+          <div class="terminal-head"><span>JCODESMORE LIVE ENGINE LOG</span><span id="status-jc">IDLE</span></div>
+          <div class="terminal-body" id="log-jc">Ready. Runs the real JCodesMore Next.js 16 cloner workflow.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: OGABRIEL CLONER -->
+    <section class="page-view" id="page-ogabriel">
+      <div class="hero-card">
+        <div class="hero-head">
+          <div>
+            <span class="engine-tag tag-og">Engine 3 · ogabrielalonso/website-cloner</span>
+            <h1>Ogabriel Deterministic Script Pipeline Cloner</h1>
+            <p class="desc">Executes Ogabriel's real committed Node.js automation pipeline inside its Next.js 16 scaffold: sitemap enumeration, CSS collection &amp; descoping, asset URL extraction &amp; origin-path mirroring, route slicing, hybrid post-processing, React section componentization, watermark cleaning, and production build.</p>
+          </div>
+        </div>
+        <div class="cap-grid">
+          <div class="cap-card">
+            <h3 style="color:var(--accent-3)">What Ogabriel Can Do</h3>
+            <p>Runs 8 deterministic Node scripts to harvest sitemaps, descope framework CSS, mirror assets, replay runtime scripts in order, and auto-split every page into reusable React section components.</p>
+          </div>
+          <div class="cap-card">
+            <h3 style="color:var(--accent-3)">Target Framework Stack</h3>
+            <p>Production componentized architecture:</p>
+            <div class="fw-badges">
+              <span class="fw-badge fw-badge-og">Next.js 16 Standalone</span>
+              <span class="fw-badge fw-badge-og">React 19 Sections</span>
+              <span class="fw-badge fw-badge-og">Tailwind CSS v4</span>
+              <span class="fw-badge fw-badge-og">RouteReplay Runtime</span>
+            </div>
+          </div>
+          <div class="cap-card">
+            <h3 style="color:var(--accent-3)">Best Use Cases</h3>
+            <p><strong>Large multi-page React/Next.js rebrands</strong> where deduplicating shared navbars/footers/sections into <code>src/components/sections/</code> saves hours of engineering.</p>
+          </div>
+        </div>
+        <form id="form-ogabriel">
+          <div class="form-grid">
+            <div>
+              <label for="og-url">Target Website URL</label>
+              <input id="og-url" type="url" required placeholder="https://resturanto.webflow.io/" value="https://resturanto.webflow.io/" />
+            </div>
+            <div>
+              <label for="og-name">Project Slug</label>
+              <input id="og-name" type="text" placeholder="resturanto" />
+            </div>
+          </div>
+          <div class="form-grid-3">
+            <div>
+              <label for="og-maxpages">Max Routes</label>
+              <input id="og-maxpages" type="number" min="1" max="25" value="8" />
+            </div>
+            <div>
+              <label for="og-dir">Custom Output Path (optional)</label>
+              <input id="og-dir" type="text" placeholder="Defaults to ./output/ogabriel-<slug>" />
+            </div>
+            <div>
+              <label>Committed Script Engine</label>
+              <input type="text" value="8 Real Ogabriel .mjs Scripts + Next.js 16" disabled />
+            </div>
+          </div>
+          <div class="toggles">
+            <label class="toggle"><input id="og-clean" type="checkbox" checked /> Auto-Strip Watermarks &amp; Template Badges</label>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-og" id="btn-og">Clone with Ogabriel</button>
+            <span id="actions-og" class="btn-row"></span>
+          </div>
+        </form>
+        <div class="pipeline-pills">
+          <span class="pipe-pill">enumerate-routes.mjs</span>
+          <span class="pipe-pill">css-collector.mjs</span>
+          <span class="pipe-pill">extract-asset-urls.mjs</span>
+          <span class="pipe-pill">download-assets.mjs</span>
+          <span class="pipe-pill">css-descope.mjs</span>
+          <span class="pipe-pill">slice-routes.mjs</span>
+          <span class="pipe-pill">hybrid-postprocess.mjs</span>
+          <span class="pipe-pill">componentize-routes.mjs</span>
+        </div>
+        <div class="terminal-card">
+          <div class="terminal-head"><span>OGABRIEL LIVE ENGINE LOG</span><span id="status-og">IDLE</span></div>
+          <div class="terminal-body" id="log-og">Ready. Runs Ogabriel's real committed Node.js cloner scripts.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jobs-card">
+      <h2>Recent Clone Jobs (All 3 Engines)</h2>
+      <div id="jobsList" style="color: var(--muted); font-size: 13px;">Loading job history...</div>
+    </section>
+  </main>
+
+  <script>
+    const PAGES = {
+      '/': 'ze-uncage',
+      '/ze-uncage': 'ze-uncage',
+      '/jcodesmore': 'jcodesmore',
+      '/ogabriel': 'ogabriel',
+    };
+
+    function activatePage(pageKey, pushUrl = false) {
+      document.querySelectorAll('.page-view').forEach((el) => el.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach((el) => el.classList.remove('active'));
+      const target = document.getElementById('page-' + pageKey);
+      const tab = document.querySelector('.nav-tab[data-page="' + pageKey + '"]');
+      if (target) target.classList.add('active');
+      if (tab) tab.classList.add('active');
+      if (pushUrl) {
+        const path = pageKey === 'ze-uncage' ? '/' : '/' + pageKey;
+        window.history.pushState({ pageKey }, '', path);
+      }
+    }
+
+    document.querySelectorAll('.nav-tab').forEach((tab) => {
+      tab.addEventListener('click', (e) => {
+        e.preventDefault();
+        activatePage(tab.dataset.page, true);
+      });
+    });
+
+    window.addEventListener('popstate', () => {
+      activatePage(PAGES[window.location.pathname] || 'ze-uncage', false);
+    });
+    activatePage(PAGES[window.location.pathname] || 'ze-uncage', false);
+
+    function appendLog(prefix, kind, msg) {
+      const box = document.getElementById('log-' + prefix);
+      const line = document.createElement('div');
+      line.className = 'log-' + (kind || 'info');
+      line.textContent = '[' + (kind || 'info').toUpperCase() + '] ' + msg;
+      box.appendChild(line);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function startCloneJob(prefix, payload) {
+      const btn = document.getElementById('btn-' + prefix);
+      const statusEl = document.getElementById('status-' + prefix);
+      const logEl = document.getElementById('log-' + prefix);
+      const actionsEl = document.getElementById('actions-' + prefix);
+
+      btn.disabled = true;
+      statusEl.textContent = 'RUNNING...';
+      logEl.innerHTML = '';
+      actionsEl.innerHTML = '';
+
+      try {
+        const res = await fetch('/api/clone', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed to start job');
+
+        appendLog(prefix, 'phase', 'Job ' + data.jobId + ' queued on engine: ' + data.engine);
+        const es = new EventSource('/api/events?jobId=' + encodeURIComponent(data.jobId));
+        es.onmessage = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.data);
+            appendLog(prefix, parsed.kind, parsed.message);
+            if (parsed.kind === 'done') {
+              statusEl.textContent = 'DONE';
+              btn.disabled = false;
+              es.close();
+              if (parsed.previewUrl) {
+                actionsEl.innerHTML =
+                  '<a class="btn btn-ghost" href="' + parsed.previewUrl + '" target="_blank" rel="noreferrer">Open Preview</a>' +
+                  '<a class="btn btn-ghost" href="/api/download?jobId=' + encodeURIComponent(data.jobId) + '">Download ZIP</a>';
+              }
+              refreshJobs();
+            } else if (parsed.kind === 'error') {
+              statusEl.textContent = 'ERROR';
+              btn.disabled = false;
+              es.close();
+              refreshJobs();
+            }
+          } catch {}
+        };
+      } catch (err) {
+        appendLog(prefix, 'error', err.message || String(err));
+        statusEl.textContent = 'ERROR';
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('form-ze-uncage').addEventListener('submit', (e) => {
+      e.preventDefault();
+      startCloneJob('ze', {
+        engine: 'ze-uncage',
+        url: document.getElementById('ze-url').value,
+        outputName: document.getElementById('ze-name').value || undefined,
+        format: document.getElementById('ze-format').value,
+        maxPages: Number(document.getElementById('ze-maxpages').value) || 8,
+        customOutputDir: document.getElementById('ze-dir').value || undefined,
+        cleanWatermarks: document.getElementById('ze-clean').checked,
+        respectRobots: !document.getElementById('ze-robots').checked,
+        purgeCss: document.getElementById('ze-purge').checked,
+      });
+    });
+
+    document.getElementById('form-jcodesmore').addEventListener('submit', (e) => {
+      e.preventDefault();
+      startCloneJob('jc', {
+        engine: 'jcodesmore',
+        url: document.getElementById('jc-url').value,
+        outputName: document.getElementById('jc-name').value || undefined,
+        maxPages: Number(document.getElementById('jc-maxpages').value) || 8,
+        customOutputDir: document.getElementById('jc-dir').value || undefined,
+        cleanWatermarks: document.getElementById('jc-clean').checked,
+      });
+    });
+
+    document.getElementById('form-ogabriel').addEventListener('submit', (e) => {
+      e.preventDefault();
+      startCloneJob('og', {
+        engine: 'ogabriel',
+        url: document.getElementById('og-url').value,
+        outputName: document.getElementById('og-name').value || undefined,
+        maxPages: Number(document.getElementById('og-maxpages').value) || 8,
+        customOutputDir: document.getElementById('og-dir').value || undefined,
+        cleanWatermarks: document.getElementById('og-clean').checked,
+      });
+    });
+
+    async function refreshJobs() {
+      try {
+        const res = await fetch('/api/status');
+        const list = await res.json();
+        const container = document.getElementById('jobsList');
+        if (!Array.isArray(list) || list.length === 0) {
+          container.textContent = 'No clone jobs recorded yet.';
+          return;
+        }
+        container.innerHTML = list.slice().reverse().slice(0, 12).map((j) => {
+          const previewBtn = j.previewUrl
+            ? '<a class="port-pill" href="' + j.previewUrl + '" target="_blank" rel="noreferrer">Preview</a>'
+            : '';
+          const dlBtn = j.status === 'done'
+            ? '<a class="port-pill" href="/api/download?jobId=' + encodeURIComponent(j.id) + '">ZIP</a>'
+            : '';
+          return '<div class="job-item">' +
+            '<div class="job-meta">' +
+              '<span class="status-pill st-' + j.status + '">' + j.status.toUpperCase() + '</span>' +
+              '<strong>' + (j.engine || 'ze-uncage') + '</strong>' +
+              '<span style="color:var(--muted)">' + j.url + '</span>' +
+            '</div>' +
+            '<div class="job-meta">' + previewBtn + dlBtn + '</div>' +
+          '</div>';
+        }).join('');
+      } catch {}
+    }
+
+    refreshJobs();
+  </script>
+</body>
+</html>

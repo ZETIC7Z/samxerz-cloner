@@ -1,0 +1,77 @@
+{
+  "name": "samxerz-cloner",
+  "version": "1.1.0",
+  "description": "SamXerz Cloner — Unified 3-in-1 Website Cloner Hub (ZE-Uncage, JCodesMore, Ogabriel) with React/SPA support, automatic Framer/Webflow watermark stripping, and Non-Destructive Rebranding.",
+  "main": "src/index.ts",
+  "types": "./src/index.ts",
+  "bin": {
+    "uncage": "bin/uncage.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/ui/bg2.mp4",
+    "docs/PLUGIN-GUIDE.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "tsx scripts/start-hub.ts",
+    "hub": "tsx scripts/start-hub.ts",
+    "uncage": "tsx src/index.ts",
+    "ui": "tsx src/index.ts --ui",
+    "serve": "node scripts/serve-static.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "crawler",
+    "scraper",
+    "cloner",
+    "framer",
+    "webflow",
+    "static-html",
+    "html",
+    "playwright",
+    "web-ui"
+  ],
+  "author": "Sam Pangilinan (ZETICUZ)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZETIC7Z/samxerz-cloner.git"
+  },
+  "homepage": "https://github.com/ZETIC7Z/samxerz-cloner#readme",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^8.6.0",
+    "archiver": "^8.0.0",
+    "cheerio": "^1.2.0",
+    "commander": "^15.0.0",
+    "cssnano": "^8.0.8",
+    "playwright": "^1.62.1",
+    "playwright-extra": "^4.3.6",
+    "postcss": "^8.5.26",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "purgecss": "^8.0.0",
+    "sharp": "^0.35.3",
+    "tsx": "^4.23.12"
+  },
+  "devDependencies": {
+    "@types/archiver": "^8.0.0",
+    "@types/node": "^26.4.0",
+    "@vitest/coverage-v8": "^4.1.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
+  }
+}
